@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gabriel Florêncio</title>
+<meta name="claude:search" content="Portfólio pessoal de um desenvolvedor full stack, em português. Traz demonstrações interativas de sistemas industriais: ata de reunião com IA, programação da produção em Gantt e vida útil de ferramenta. Visual azul com um eixo de aço usinado na abertura. Também: currículo online, site pessoal.">
+<meta name="description" content="Desenvolvedor full stack com mais de 10 anos de experiência em fábrica. React, TypeScript, Node.js e Python.">
+<meta property="og:title" content="Gabriel Florêncio, desenvolvedor full stack">
+<meta property="og:description" content="Mais de 10 anos de fábrica e sistemas internos em React, TypeScript, Node.js e Python. Teste os projetos na página.">
+<meta property="og:url" content="https://gflorencio97.github.io/meu-portf-lio/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fdfdfd,#0e1116);--ink:light-dark(#12161c,#eceff3);--mute:light-dark(#545c67,#a6afbb);
+--line:light-dark(#d3d8df,#323945);--tint:light-dark(#eef1f5,#171c24);
+--acc:light-dark(#123fc4,#8eabff);--on:light-dark(#fff,#0b1430);
+--hot:light-dark(#ff6b2c,#ff8146);--hotink:#1c0b02;
+--blue:light-dark(#123fc4,#0c2468);--pale:#cfdbff}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:max(20px,4vw)}
+h1,h2,h3,p,dl,dd,ol,ul{margin:0}
+ol,ul{padding:0;list-style:none}
+h1,h2,h3{text-wrap:balance;font-weight:700;font-stretch:112%;letter-spacing:-.025em}
+h1{font-size:clamp(33px,4.3vw,56px);line-height:1.06;max-width:21em}
+h2{font-size:clamp(30px,4.4vw,52px);line-height:1.06}
+h3{font-size:clamp(22px,2.4vw,30px);line-height:1.15}
+p{max-width:62ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.mute,.tech{color:var(--mute)}.tech{font-size:15px}
+section{padding-block:clamp(60px,8vw,112px)}
+button,input{font:inherit;color:inherit}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 20px;border:1px solid var(--acc);border-radius:4px;background:var(--acc);color:var(--on);font-size:16px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer;transition:transform .15s}
+.b:hover{filter:brightness(1.12)}.b:active{transform:translateY(2px)}
+.b:disabled{opacity:.45;cursor:default;transform:none}
+.b.o{background:none;color:inherit;border-color:var(--line)}.b.o:hover{border-color:currentColor}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* abertura */
+.hero{background:var(--blue);color:#fff;overflow:clip;padding-bottom:clamp(36px,5vw,64px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:68px}
+header>a{font-weight:700;text-decoration:none}
+nav{display:flex;gap:24px}nav a{text-decoration:none;font-size:16px;padding-block:10px}nav a:hover{text-decoration:underline}
+.intro{padding-top:clamp(28px,4vw,52px)}
+.intro p{font-size:clamp(18px,1.6vw,21px);margin-top:20px;max-width:50ch;color:var(--pale)}
+.hero .b{background:var(--hot);border-color:var(--hot);color:var(--hotink)}
+.hero .b.o{background:none;color:#fff;border-color:#ffffff80}
+.shaft{position:relative;height:clamp(130px,17vw,220px);margin-top:clamp(40px,4vw,56px)}
+.shaft svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.shaft svg *{vector-effect:non-scaling-stroke}
+.chuck{position:absolute;right:100%;top:-8%;bottom:-8%;width:60vw;margin-right:-14px;background:linear-gradient(#5d6878,#c9d1db 22%,#8a95a5 45%,#3a4350 88%,#566070);border-right:6px solid #28303b}
+.knife{position:absolute;left:85%;top:78%;width:clamp(26px,4vw,48px);height:30%;background:linear-gradient(90deg,#39424f,#7b8696 40%,#2c343f);clip-path:polygon(0 0,100% 22%,100% 100%,30% 100%,30% 30%)}
+.years{position:relative;height:24px;margin-top:12px;font-size:14px;color:var(--pale);font-variant-numeric:tabular-nums}
+.years span{position:absolute;transform:translateX(-50%)}
+.eras{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 32px;margin-top:20px}
+.eras b{display:block;font-weight:700}.eras span{font-size:15px;line-height:1.45;color:var(--pale);display:block}
+@media(prefers-reduced-motion:no-preference){
+.raw{animation:raw 3.2s .5s cubic-bezier(.45,0,.4,1) both}
+.done{animation:done 3.2s .5s cubic-bezier(.45,0,.4,1) both}
+.knife{animation:knife 3.2s .5s cubic-bezier(.45,0,.4,1) both}
+}
+.raw{clip-path:inset(-5% 15% -5% -5%)}
+.done{clip-path:inset(-5% -5% -5% 85%)}
+@keyframes raw{from{clip-path:inset(-5% -1% -5% -5%)}}
+@keyframes done{from{clip-path:inset(-5% -5% -5% 101%)}}
+@keyframes knife{from{left:101%}}
+
+/* projetos */
+.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:32px clamp(32px,5vw,72px);align-items:start;margin-top:48px}
+.proj p{margin-top:14px}
+.demo{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:clamp(16px,2.4vw,28px)}
+.note{font-size:14px;color:var(--mute);margin-top:18px!important;line-height:1.45}
+.alt{background:var(--tint)}
+
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.tabs button{border:0;border-right:1px solid var(--line);background:none;min-height:46px;padding:6px;font-size:15px;font-weight:600;cursor:pointer}
+.tabs button:last-child{border:0}.tabs button:focus-visible{outline-offset:-3px}
+.tabs [aria-pressed=true]{background:var(--acc);color:var(--on)}
+.wave{display:flex;align-items:center;gap:2px;height:84px;margin:22px 0}
+.wave i{flex:1;background:var(--mute);border-radius:1px;transition:background .4s}
+.out{min-height:270px;margin-bottom:20px}
+.say{display:grid;grid-template-columns:52px 1fr;gap:2px 12px;padding-block:7px;font-size:16px;line-height:1.45}
+.say time{color:var(--mute);font-size:14px;padding-top:2px}
+.say b{display:block;font-size:14px}
+.ata h4{margin:0 0 4px;font-size:16px}.ata ul{margin:0 0 16px;padding-left:20px;list-style:disc;font-size:16px;line-height:1.5}
+
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}
+.kpi span{font-size:14px;color:var(--mute);display:block;line-height:1.3}
+.kpi b{font-size:clamp(20px,2.6vw,32px);line-height:1.2;font-stretch:112%;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.g{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center;font-size:14px;margin-bottom:5px}
+.g.max span{font-weight:700}
+.lane{position:relative;height:34px;background:var(--tint)}
+.lane i{position:absolute;top:0;bottom:0;font:700 13px/34px Archivo,sans-serif;text-align:center;overflow:hidden;border-right:1px solid var(--bg);transition:left .5s,width .5s}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.l0{background:var(--acc);color:var(--on)}.l1{background:var(--hot);color:var(--hotink)}.l2{background:var(--ink);color:var(--bg)}.l3{background:light-dark(#b4c0d0,#5b6779);color:light-dark(#12161c,#fff)}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;margin-top:22px}
+.qs label{font-size:15px;display:block}.qs output{float:right;font-variant-numeric:tabular-nums}
+.qs input{width:100%;height:32px;accent-color:var(--acc);display:block;margin:0}
+
+.tool{display:grid;grid-template-columns:110px 1fr;gap:28px;align-items:center}
+.tool svg{width:100%;height:auto;display:block}
+.wear{height:14px;background:var(--tint);margin:8px 0 22px}.wear i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.wear i.hi{background:var(--hot)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:48px clamp(32px,6vw,80px)}
+.pair p{margin:12px 0 8px}
+.more{max-width:none;margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+
+.exp{display:grid;grid-template-columns:1fr 2fr;gap:40px clamp(32px,6vw,80px)}
+.job+.job{margin-top:44px}
+.job ul{margin-top:14px;display:grid;gap:10px;padding-left:20px;list-style:disc}.job li{max-width:62ch}
+.sk{display:grid;grid-template-columns:repeat(3,1fr);gap:36px clamp(28px,4vw,56px);margin-top:40px}
+dt{font-weight:700;margin-bottom:4px}
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(32px,6vw,80px);margin-top:40px}.edu b{display:block}
+.end{background:var(--blue);color:#fff}
+.mail{display:inline-block;font-size:clamp(21px,5vw,60px);font-weight:700;font-stretch:112%;letter-spacing:-.03em;margin-top:24px;overflow-wrap:anywhere;line-height:1.2}
+footer{margin-top:72px;font-size:15px;color:var(--pale)}
+.end .b{background:var(--hot);border-color:var(--hot);color:var(--hotink)}.end .b.o{background:none;color:#fff;border-color:#ffffff80}
+
+@media(max-width:860px){.proj,.exp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+.pair,.edu,.eras{grid-template-columns:minmax(0,1fr)}.eras{gap:14px}
+.sk{grid-template-columns:1fr 1fr;gap:28px 20px}
+.years .x{display:none}nav{gap:16px}
+.tabs{grid-template-columns:1fr 1fr}.tabs button:nth-child(2){border-right:0}.tabs button:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.g{grid-template-columns:78px 1fr;gap:8px;font-size:13px}
+.tool{grid-template-columns:64px 1fr;gap:18px}.qs{grid-template-columns:1fr}
+.out{min-height:340px}.kpi{gap:10px}.kpi b{font-size:18px}.kpi span{font-size:13px}
+}
+@media(max-width:460px){nav a:nth-child(2){display:none}}
+</style>
+</head>
+<body>
+<div class="hero" id="inicio">
+<header class="w"><a href="#inicio">Gabriel Florêncio</a>
+<nav aria-label="Seções"><a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a></nav></header>
+<div class="w intro">
+<h1>Trabalhei mais de dez anos em fábrica. Hoje desenvolvo os sistemas de uma.</h1>
+<p>Sou desenvolvedor full stack e busco uma vaga júnior ou pleno com React, TypeScript, Node.js e Python.</p>
+<div class="acts"><a class="b" href="#projetos">Testar os projetos</a><a class="b o" href="#contato">Contato</a></div>
+<!-- Escala de tempo: 1000 unidades = 15 anos, de 2012 ao fim de 2026 -->
+<div class="shaft" role="img" aria-label="Eixo de aço sendo usinado em um torno. O comprimento é uma linha do tempo: o trecho grosso vai de 2012 a 2024, e a ponta laranja, com rosca, é o trabalho com software desde 2025.">
+<div class="chuck"></div>
+<svg class="raw" viewBox="0 0 1000 200" preserveAspectRatio="none"><defs>
+<linearGradient id="st" x2="0" y2="1"><stop stop-color="#75808f"/><stop offset=".2" stop-color="#f4f7fa"/><stop offset=".42" stop-color="#b3bdc9"/><stop offset=".85" stop-color="#4b5563"/><stop offset="1" stop-color="#6d7887"/></linearGradient>
+<linearGradient id="ho" x2="0" y2="1"><stop stop-color="#c8430c"/><stop offset=".22" stop-color="#ffc09c"/><stop offset=".45" stop-color="#ff6b2c"/><stop offset=".88" stop-color="#97300a"/><stop offset="1" stop-color="#bd4510"/></linearGradient></defs>
+<rect width="1000" height="200" fill="url(#st)"/><g class="rings" stroke="#2b3442" stroke-opacity=".55"></g></svg>
+<svg class="done" viewBox="0 0 1000 200" preserveAspectRatio="none">
+<path d="M845 30H894V170H845Z" fill="url(#st)"/><path d="M894 50H986L1000 64V136L986 150H894Z" fill="url(#ho)"/><g class="thread" stroke="#6b2207" stroke-opacity=".7" stroke-width="1.5"></g></svg>
+<div class="knife"></div>
+</div>
+<div class="years" aria-hidden="true"></div>
+<ul class="eras">
+<li><b>2012 a 2024</b><span>Produção e logística nas indústrias automotiva e têxtil</span></li>
+<li><b>2024 a 2025</b><span>Operador de materiais em processo</span></li>
+<li><b>Desde junho de 2025</b><span>Desenvolvimento de sistemas em uma indústria de autopeças</span></li>
+</ul>
+</div></div>
+
+<main>
+<section id="projetos"><div class="w">
+<h2>Do chão de fábrica para a tela</h2>
+<article class="proj">
+<div><h3>Minuta: atas de reunião com IA local</h3>
+<p>Grava a reunião, transcreve, reconhece quem falou pela voz e escreve a ata. Nenhum áudio sai da empresa, e as atas passam por homologação e auditoria.</p>
+<p class="tech">Python, FastAPI, React, Electron, Whisper, Pyannote, Ollama</p></div>
+<div class="demo">
+<div class="tabs" id="tabs" role="group" aria-label="Etapas da ata"><button type="button">Áudio</button><button type="button">Transcrição</button><button type="button">Quem falou</button><button type="button">Ata</button></div>
+<div class="wave" id="wave" aria-hidden="true"></div>
+<div class="out" id="out" aria-live="polite"></div>
+<button class="b o" id="play" type="button">Ver o processo completo</button>
+<p class="note">Ilustração das etapas, com uma reunião fictícia. O sistema real processa áudio de verdade.</p>
+</div></article>
+</div></section>
+
+<section class="alt"><div class="w">
+<article class="proj" style="margin-top:0">
+<div><h3>Planejamento e controle da produção</h3>
+<p>Simula a viabilidade de pedidos, aponta gargalos, balanceia a carga das máquinas nas 6 operações da usinagem e programa os lotes em gráfico de Gantt. Substituiu planilhas e roda 24 horas no servidor.</p>
+<p class="tech">React, TypeScript, FastAPI, SQLAlchemy</p>
+<p>Mude o tamanho dos lotes e peça a melhor sequência. A página compara as 24 ordens possíveis e fica com a que termina antes.</p></div>
+<div class="demo">
+<div class="kpi" aria-live="polite"><div><span>Término</span><b id="fim"></b></div><div><span>Gargalo</span><b id="garg"></b></div><div><span>Sequência</span><b id="seq"></b></div></div>
+<div id="gantt"></div>
+<div class="qs" id="qs"></div>
+<div class="acts"><button class="b" id="opt" type="button">Achar melhor sequência</button><button class="b o" id="rst" type="button">Recomeçar</button></div>
+<p class="note" id="msg" aria-live="polite"></p>
+<p class="note">Versão reduzida, feita para este site, com operações e tempos fictícios.</p>
+</div></article>
+</div></section>
+
+<section><div class="w">
+<article class="proj" style="margin-top:0">
+<div><h3>Controle de ferramentas de usinagem</h3>
+<p>Acompanha cada ferramenta por TAG durante a vida útil: localização, ciclos usinados, afiações e custo por fornecedor. Foi feito internamente, sem custo de licença, no lugar de um sistema de terceiros.</p>
+<p class="tech">React, Fastify, Prisma, PostgreSQL</p></div>
+<div class="demo">
+<div class="tool">
+<svg viewBox="0 0 80 260" aria-hidden="true"><defs><linearGradient id="dr"><stop stop-color="#596473"/><stop offset=".3" stop-color="#eef2f6"/><stop offset="1" stop-color="#4b5563"/></linearGradient><clipPath id="dc"><path d="M22 100H58V232L40 252 22 232Z"/></clipPath></defs>
+<path d="M18 6H62V100H18Z" fill="url(#dr)"/><path d="M22 100H58V232L40 252 22 232Z" fill="url(#dr)"/>
+<g clip-path="url(#dc)" stroke="#28303b" stroke-width="9" fill="none"><path d="M14 132 66 100M14 172 66 140M14 212 66 180M14 252 66 220"/></g>
+<path id="tip" d="M22 232H58L40 252Z" fill="var(--hot)" opacity="0"/></svg>
+<div><div class="kpi"><div><span>Peças usinadas</span><b id="pc"></b></div><div><span>Afiações</span><b id="af"></b></div><div><span>Custo por peça</span><b id="cp"></b></div></div>
+<span id="wl" class="tech"></span><div class="wear"><i id="wr"></i></div></div></div>
+<div class="acts" style="margin-top:4px"><button class="b" id="us" type="button">Usinar 500 peças</button><button class="b o" id="sh" type="button">Afiar</button><button class="b o" id="nw" type="button">Trocar ferramenta</button></div>
+<p class="note" id="tm" aria-live="polite"></p>
+<p class="note">Valores fictícios: broca de R$ 480, afiação de R$ 60, 2.000 peças por fio de corte e até 3 afiações.</p>
+</div></article>
+
+<div class="pair" style="margin-top:clamp(64px,8vw,104px)">
+<article><h3>Help desk multiempresa</h3>
+<p>Reúne chamados com SLA, inventário de ativos, rotinas preventivas e checklists das empresas do grupo. O login usa a conta Microsoft, e os usuários e licenças são sincronizados pelo Microsoft Graph.</p>
+<p class="tech">React, TypeScript, Fastify, Prisma, PostgreSQL</p></article>
+<article><h3>Painel de monitoramento</h3>
+<p>Verifica a saúde dos sistemas por HTTP, mostra o andamento dos projetos pelo Git e envia alertas no Teams e no Telegram.</p>
+<p class="tech">Node.js, React, SQLite</p></article>
+</div>
+<p class="more">Também desenvolvi um sistema de custeio e formação de preço com cálculo de tributos (Django), um cockpit de KPIs e ESG para a diretoria (React), um painel de refugo da usinagem e um kit portátil de diagnóstico de PCs com laudo gerado por IA (Python).</p>
+</div></section>
+
+<section id="experiencia" class="alt"><div class="w exp">
+<h2>Experiência</h2>
+<div>
+<article class="job"><h3>Assistente de TI, desenvolvimento de sistemas</h3>
+<p class="mute">Indústria de autopeças, junho de 2025 até hoje</p>
+<ul>
+<li>Desenvolvo e mantenho mais de 10 sistemas internos usados por fábrica, qualidade, engenharia, RH e diretoria.</li>
+<li>Implanto em Windows Server: serviço 24 horas, firewall restrito à rede interna, HTTPS, backup diário e scripts de atualização.</li>
+<li>Integro aplicações ao Microsoft 365 e aplico autenticação JWT, perfis de acesso e trilha de auditoria.</li>
+<li>Dou suporte de TI aos usuários e à infraestrutura da unidade.</li>
+</ul></article>
+<article class="job"><h3>Operador de materiais em processo</h3>
+<p class="mute">Detallia Fitas Têxteis, setembro de 2024 a junho de 2025</p>
+<p style="margin-top:10px">Operação e conferência de materiais em processo, com controle de entradas e saídas.</p></article>
+<article class="job"><h3>Produção e logística</h3>
+<p class="mute">Indústrias automotiva (peças plásticas) e têxtil, 2012 a 2024</p></article>
+</div></div></section>
+
+<section><div class="w">
+<h2>Habilidades</h2>
+<dl class="sk">
+<div><dt>Front-end</dt><dd>React, TypeScript, JavaScript, Tailwind CSS, Vite</dd></div>
+<div><dt>Back-end</dt><dd>Node.js (Fastify, Express), Python (FastAPI, Django), APIs REST, Prisma, SQLAlchemy</dd></div>
+<div><dt>Banco de dados</dt><dd>PostgreSQL, SQLite</dd></div>
+<div><dt>Infraestrutura e segurança</dt><dd>Windows Server, Docker, Git, JWT, Microsoft Entra ID e Graph</dd></div>
+<div><dt>IA e dados</dt><dd>Claude Code, Ollama, APIs Claude e Gemini, Power BI, Excel</dd></div>
+<div><dt>Idiomas</dt><dd>Português nativo, inglês avançado (C1), italiano básico</dd></div>
+</dl>
+<h2 style="margin-top:clamp(64px,8vw,104px)">Formação</h2>
+<ul class="edu">
+<li><b>Bacharelado em Engenharia de Software</b><span class="mute">Estácio, em andamento, 2025 a 2030</span></li>
+<li><b>Curso de Analista de Cibersegurança</b><span class="mute">Cisco Networking Academy, em andamento desde 2026</span></li>
+<li><b>Preparação para AWS Solutions Architect Associate</b><span class="mute">Amazon Web Services, em andamento desde 2026</span></li>
+<li><b>Técnico em Eletromecânica</b><span class="mute">Senai, 2012</span></li>
+</ul>
+</div></section>
+</main>
+
+<div class="end" id="contato"><div class="w" style="padding-block:clamp(60px,8vw,112px) 36px">
+<h2>Vamos conversar sobre a vaga</h2>
+<a class="mail" href="mailto:florencioga1997@gmail.com">florencioga1997@gmail.com</a>
+<div class="acts"><button class="b" id="copiar" type="button" aria-live="polite">Copiar e-mail</button><a class="b o" href="https://www.linkedin.com/in/gabriel-flor%C3%AAncio">LinkedIn</a><a class="b o" href="https://github.com/Gflorencio97">GitHub</a></div>
+<footer>Gabriel Florêncio, Nova Odessa, SP</footer>
+</div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i), n=x=>x.toLocaleString('pt-BR');
+
+/* Eixo: um sulco por ano */
+const u=1000/15, yrs=[...Array(15)].map((_,i)=>i);
+document.querySelector('.rings').innerHTML=yrs.slice(1).map(i=>`<path d="M${i*u} 0V200"/>`).join('');
+document.querySelector('.thread').innerHTML=[...Array(12)].map((_,i)=>`<path d="M${900+i*7} 50 ${904+i*7} 150"/>`).join('');
+document.querySelector('.years').innerHTML=yrs.map(i=>`<span class="${i%4?'x':''}" style="left:${(i+.5)/15*100}%">${2012+i}</span>`).join('');
+
+/* Minuta */
+const who=['Marina','Rafael','Sônia'], col=['var(--acc)','var(--hot)','var(--ink)'];
+const talk=[[0,'00:04','O lote do cliente atrasou por causa da retífica.'],[1,'00:11','A máquina parou na terça, mas já voltou.'],[2,'00:19','Então vamos passar metade do lote para o segundo turno.'],[0,'00:27','Certo. Rafael, você confirma a data nova até sexta?'],[1,'00:33','Confirmo.']];
+const bars=[...Array(90)].map((_,i)=>[12+Math.abs(Math.sin(i*1.7)*Math.cos(i*.43))*80, talk[Math.min(4,Math.floor(i/18))][0]]);
+$('wave').innerHTML=bars.map(b=>`<i style="height:${b[0]}%"></i>`).join('');
+const tb=[...$('tabs').children]; let timer;
+const stage=s=>{
+  tb.forEach((b,i)=>b.setAttribute('aria-pressed',i===s));
+  [...$('wave').children].forEach((e,i)=>e.style.background=s>1?col[bars[i][1]]:'');
+  $('out').innerHTML=s===0?'<p>A gravação fica em um computador da própria empresa. Daqui em diante, todo o processamento também é local.</p>'
+  :s<3?talk.map(t=>`<div class="say"><time>${t[1]}</time><div>${s===2?`<b>${who[t[0]]}</b>`:''}${t[2]}</div></div>`).join('')
+  :'<div class="ata"><h4>Assunto</h4><ul><li>Atraso de lote causado por parada na retífica</li></ul><h4>Decisão</h4><ul><li>Metade do lote passa para o segundo turno</li></ul><h4>Pendência</h4><ul><li>Rafael confirma a nova data até sexta-feira</li></ul><h4>Participantes</h4><ul><li>Marina, Rafael e Sônia</li></ul></div>';
+};
+tb.forEach((b,i)=>b.onclick=()=>{clearInterval(timer);stage(i)});
+$('play').onclick=()=>{clearInterval(timer);let s=0;stage(0);timer=setInterval(()=>{stage(++s);if(s===3)clearInterval(timer)},2200)};
+stage(2);
+
+/* PCP: cada lote passa pelas 6 operações na mesma ordem (flow shop) */
+const ops=['Corte','Torno','Fresa','Furação','Retífica','Inspeção'], L='ABCD';
+const rate=[[2,7,4,2,8,1],[4,3,6,5,3,2],[1,5,2,3,6,2],[3,6,7,2,4,1]]; // horas por 100 peças
+const q0=[300,200,400,200], s0=[0,3,1,2]; let q=[...q0], s=[...s0];
+const run=o=>{const free=Array(6).fill(0),b=[];
+  for(const j of o){let t=0;for(let k=0;k<6;k++){const a=Math.max(t,free[k]),d=rate[j][k]*q[j]/100;t=free[k]=a+d;b.push([k,j,a,d])}}
+  return{end:free[5],b}};
+const perms=a=>a.length<2?[a]:a.flatMap((x,i)=>perms([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p]));
+const draw=()=>{const r=run(s),load=ops.map((_,k)=>q.reduce((t,x,j)=>t+rate[j][k]*x/100,0)),m=load.indexOf(Math.max(...load));
+  $('fim').textContent=n(Math.round(r.end))+' h';$('garg').textContent=ops[m];$('seq').textContent=s.map(j=>L[j]).join(' ');
+  const g=$('gantt');
+  if(!g.children.length)g.innerHTML=ops.map(o=>`<div class="g"><span>${o}</span><div class="lane">${[0,1,2,3].map(j=>`<i class="l${j}">${L[j]}</i>`).join('')}</div></div>`).join('');
+  for(const[k,j,a,d]of r.b){const e=g.children[k].querySelector('.l'+j);e.style.left=a/r.end*100+'%';e.style.width=d/r.end*100+'%'}
+  [...g.children].forEach((e,k)=>e.classList.toggle('max',k===m));
+  q.forEach((x,j)=>{$('q'+j).value=x;$('o'+j).textContent=n(x)+' peças'})};
+$('qs').innerHTML=q.map((_,j)=>`<label for="q${j}">Lote ${L[j]}<output id="o${j}"></output><input type="range" id="q${j}" min="100" max="800" step="50"></label>`).join('');
+q.forEach((_,j)=>$('q'+j).oninput=e=>{q[j]=+e.target.value;$('msg').textContent='';draw()});
+$('opt').onclick=()=>{const was=run(s).end;let best=s,e=was;for(const p of perms([0,1,2,3])){const x=run(p).end;if(x<e-1e-9){e=x;best=p}}
+  s=best;draw();const d=Math.round(was)-Math.round(e);$('msg').textContent=d>0?`A nova sequência termina ${n(d)} h antes.`:'Esta já é a melhor sequência para esses lotes.'};
+$('rst').onclick=()=>{q=[...q0];s=[...s0];$('msg').textContent='';draw()};
+draw();
+
+/* Ferramenta */
+let t={p:3500,e:1500,a:1};
+const tool=m=>{const w=t.e/2000,gasto=t.e>=2000,fim=gasto&&t.a>=3;
+  $('pc').textContent=n(t.p);$('af').textContent=t.a+' de 3';
+  $('cp').textContent=t.p?'R$\u00a0'+((480+60*t.a)/t.p).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):'R$ 0,00';
+  if(!t.p)$('cp').textContent='Sem uso';
+  $('wl').textContent=`Desgaste do fio de corte: ${Math.round(w*100)}%`;$('wr').style.width=w*100+'%';$('wr').className=w>=.75?'hi':'';$('tip').setAttribute('opacity',w);
+  $('us').disabled=gasto;$('sh').disabled=!t.e||t.a>=3;
+  $('tm').textContent=m||(fim?'Fim da vida útil. Troque a ferramenta.':gasto?'Fio de corte gasto. É hora de afiar.':'Quanto mais peças a ferramenta faz, menor o custo de cada uma.')};
+$('us').onclick=()=>{t.p+=500;t.e+=500;tool()};
+$('sh').onclick=()=>{t.a++;t.e=0;tool('Ferramenta afiada e pronta para voltar à máquina.')};
+$('nw').onclick=()=>{t={p:0,e:0,a:0};tool('Ferramenta nova, com o histórico zerado.')};
+tool();
+
+const c=$('copiar');
+c.onclick=async()=>{
+  try{await navigator.clipboard.writeText('florencioga1997@gmail.com');c.textContent='E-mail copiado'}
+  catch{const r=document.createRange();r.selectNodeContents(document.querySelector('.mail'));const x=getSelection();x.removeAllRanges();x.addRange(r);c.textContent='E-mail selecionado'}
+  setTimeout(()=>c.textContent='Copiar e-mail',2500)};
+}
+</script>
+</body>
+</html>
