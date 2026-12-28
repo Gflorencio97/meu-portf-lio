@@ -50,6 +50,7 @@ button,input{font:inherit;color:inherit}
 header{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:68px}
 header>a{font-weight:700;text-decoration:none}
 nav{display:flex;gap:24px}nav a{text-decoration:none;font-size:16px;padding-block:10px}nav a:hover{text-decoration:underline}
+nav{align-items:center}#lg{min-width:44px;min-height:40px;background:none;border:1px solid #ffffff80;border-radius:4px;color:#fff;font-size:15px;font-weight:600;cursor:pointer}#lg:hover{border-color:#fff}
 .intro{padding-top:clamp(28px,4vw,52px)}
 .intro p{font-size:clamp(18px,1.6vw,21px);margin-top:20px;max-width:50ch;color:var(--pale)}
 .hero .b{background:var(--hot);border-color:var(--hot);color:var(--hotink)}
@@ -100,19 +101,20 @@ footer{margin-top:72px;font-size:15px;color:var(--pale)}
 @media(max-width:640px){
 .pair,.edu,.facts{grid-template-columns:minmax(0,1fr)}
 .sk{grid-template-columns:1fr 1fr;gap:28px 20px}
-.years .x{display:none}nav{gap:16px}
+.years .x{display:none}nav{gap:14px}
 }
 @media(max-width:760px){
 .time>li{grid-template-columns:minmax(0,1fr);padding-left:32px;row-gap:6px}
 .time>li::before,.time>li::after{left:7px}.when{text-align:left}
 }
 @media(max-width:460px){nav a:nth-child(2){display:none}}
+@media(max-width:385px){nav a:nth-child(3){display:none}}
 </style>
 </head>
 <body>
 <div class="hero" id="inicio">
 <header class="w"><a href="#inicio">Gabriel Florêncio</a>
-<nav aria-label="Seções"><a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a></nav></header>
+<nav aria-label="Seções"><a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a><button id="lg" type="button" lang="en" aria-label="Switch to English">EN</button></nav></header>
 <div class="w intro"><div>
 <h1>Trabalhei mais de dez anos em fábrica. Hoje desenvolvo os sistemas de uma.</h1>
 <p>Sou desenvolvedor full stack e busco uma vaga júnior ou pleno com React, TypeScript, Node.js e Python.</p>
@@ -209,6 +211,119 @@ footer{margin-top:72px;font-size:15px;color:var(--pale)}
 {
 const $=i=>document.getElementById(i);
 
+/* Idioma: o HTML é em português; o inglês entra por este dicionário */
+const EN={
+"Projetos": "Projects",
+"Experiência": "Experience",
+"Contato": "Contact",
+"Seções": "Sections",
+"Trabalhei mais de dez anos em fábrica. Hoje desenvolvo os sistemas de uma.": "I spent over ten years working in factories. Now I build the software for one.",
+"Sou desenvolvedor full stack e busco uma vaga júnior ou pleno com React, TypeScript, Node.js e Python.": "I'm a full stack developer looking for a junior or mid-level role with React, TypeScript, Node.js and Python.",
+"Ver os sistemas": "See the systems",
+"Trechos de quatro sistemas: produção, atas, ferramentas e help desk": "Clips from four systems: production, meeting minutes, tools and help desk",
+"Sistemas que desenvolvi": "Systems I built",
+"Todos nasceram de necessidades reais de uma indústria de autopeças. Os vídeos não têm som: clique em uma etapa para ir direto a ela.": "Each one started from a real need at an auto parts manufacturer. The videos have no sound, and the system screens are in Portuguese. Click a step to jump to it.",
+"Etapas do vídeo": "Video steps",
+"Na prática": "In practice",
+"Tecnologias": "Technologies",
+"Sobre o vídeo": "About the video",
+"Planejamento da produção": "Production planning",
+"Responde quando um pedido fica pronto. Calcula as horas de cada etapa, mostra qual delas vai atrasar o resto e distribui as ordens por máquina e por dia.": "Answers when an order will be ready. It calculates the hours for each step, shows which one will hold up the rest, and schedules orders by machine and by day.",
+"O painel resume a fábrica: ocupação, gargalo e ordens em atraso": "The dashboard sums up the factory: capacity in use, bottleneck and late orders",
+"Calcula um pedido novo: produto e quantidade": "Estimate a new order: product and quantity",
+"Em segundos: total de horas, etapa que é o gargalo e previsão de conclusão": "In seconds: total hours, the bottleneck step and the expected finish date",
+"No Gantt, cada ordem aparece na máquina e no dia em que vai rodar": "The Gantt chart shows each order on the machine and day it will run",
+"Um clique na ordem abre progresso, máquina, prioridade e datas": "Clicking an order opens its progress, machine, priority and dates",
+"Substituiu planilhas e roda 24 horas no servidor da fábrica.": "It replaced spreadsheets and runs around the clock on the factory server.",
+"Sistema gravado com empresa, máquinas e pedidos fictícios.": "Recorded with a fictional company, machines and orders.",
+"Minuta, atas de reunião com IA": "Minuta, AI meeting minutes",
+"Transforma a gravação de uma reunião em ata. A IA transcreve o áudio, reconhece quem falou pela voz e separa decisões, responsáveis e prazos.": "Turns a meeting recording into minutes. AI transcribes the audio, recognizes each speaker by voice, and pulls out decisions, owners and deadlines.",
+"Todas as reuniões e atas ficam em um só lugar": "All meetings and minutes are kept in one place",
+"Para criar uma ata: título, participantes e o áudio da reunião": "To create minutes: a title, the participants and the meeting audio",
+"A IA transcreve, identifica quem falou e escreve a ata, tudo em servidor próprio": "AI transcribes, identifies the speakers and writes the minutes, all on an in-house server",
+"A ata sai com resumo, pauta, decisões, responsáveis e prazos": "The minutes include a summary, agenda, decisions, owners and deadlines",
+"Depois de revisada, a ata é homologada e fica bloqueada para edição": "Once reviewed, the minutes are approved and locked for editing",
+"Toda a IA roda em servidor próprio, então nenhum áudio sai da empresa.": "All the AI runs on an in-house server, so no audio leaves the company.",
+"As telas são do sistema. A reunião é fictícia, e as respostas da IA foram simuladas para a gravação.": "The screens are from the real system. The meeting is fictional, and the AI responses were simulated for the recording.",
+"Controle de ferramentas de usinagem": "Machining tool tracking",
+"Mostra onde está cada broca, fresa ou macho da fábrica, quanto já usinou, quantas vezes foi afiado e quanto isso custou.": "Shows where every drill, end mill and tap in the factory is, how much it has machined, how many times it was sharpened and what that cost.",
+"O painel mostra quantas ferramentas estão disponíveis, em uso e em afiação": "The dashboard shows how many tools are available, in use and being sharpened",
+"Cada ferramenta tem uma TAG, com localização e ciclos já usinados": "Each tool has a tag with its location and machined cycles",
+"Dá para filtrar só o que está na produção": "You can filter to see only what is in production",
+"O histórico guarda cada afiação, custo, fornecedor e linha onde foi usada": "The history keeps every sharpening, cost, supplier and line where it was used",
+"Foi feito internamente, sem custo de licença, no lugar de um sistema de terceiros.": "Built in-house with no license cost, instead of a third-party system.",
+"Sistema gravado com ferramentas, fornecedores e valores fictícios.": "Recorded with fictional tools, suppliers and prices.",
+"Help desk multiempresa": "Multi-company help desk",
+"Reúne os pedidos de suporte de TI de várias empresas, com prioridade, responsável e prazo de atendimento. Também controla equipamentos e rotinas preventivas.": "Brings together IT support requests from several companies, with priority, owner and response deadline. It also tracks equipment and preventive routines.",
+"O painel mostra os chamados abertos, sem responsável e com SLA vencido": "The dashboard shows open, unassigned and overdue tickets",
+"A lista traz prioridade, responsável e o tempo que resta de SLA": "The list shows priority, owner and the SLA time remaining",
+"O monitoramento detectou um servidor fora do ar e abriu este chamado sozinho": "Monitoring detected a server outage and opened this ticket on its own",
+"O técnico responde ao solicitante no próprio chamado": "The technician replies to the requester right in the ticket",
+"O login usa a conta Microsoft, e usuários e licenças são sincronizados pelo Microsoft Graph.": "Sign-in uses Microsoft accounts, and users and licenses are synced through Microsoft Graph.",
+"Sistema gravado no modo de demonstração, com empresas e pessoas fictícias.": "Recorded in demo mode, with fictional companies and people.",
+"Painel de monitoramento": "Monitoring dashboard",
+"Avisa no Teams e no Telegram quando um sistema da empresa sai do ar e mostra o andamento dos projetos.": "Sends a Teams and Telegram alert when a company system goes down, and shows project progress.",
+"Outros sistemas": "Other systems",
+"Custeio e formação de preço com tributos (Django), indicadores para a diretoria (React), painel de refugo da usinagem e diagnóstico de PCs com laudo gerado por IA (Python).": "Costing and pricing with taxes (Django), executive KPIs (React), a machining scrap dashboard, and PC diagnostics with an AI-generated report (Python).",
+"Desde 2025": "Since 2025",
+"2024 a 2025": "2024 to 2025",
+"2012 a 2024": "2012 to 2024",
+"Assistente de TI, desenvolvimento de sistemas": "IT Assistant, systems development",
+"Indústria de autopeças, junho de 2025 até hoje": "Auto parts manufacturer, June 2025 to present",
+"Desenvolvo e mantenho mais de 10 sistemas internos usados por fábrica, qualidade, engenharia, RH e diretoria.": "I build and maintain more than 10 internal systems used by the shop floor, quality, engineering, HR and management.",
+"Implanto em Windows Server: serviço 24 horas, firewall restrito à rede interna, HTTPS, backup diário e scripts de atualização.": "I deploy on Windows Server: 24-hour services, firewall limited to the internal network, HTTPS, daily backups and update scripts.",
+"Integro aplicações ao Microsoft 365 e aplico autenticação JWT, perfis de acesso e trilha de auditoria.": "I integrate applications with Microsoft 365 and implement JWT authentication, access roles and audit trails.",
+"Dou suporte de TI aos usuários e à infraestrutura da unidade.": "I provide IT support for the site's users and infrastructure.",
+"Operador de materiais em processo": "Work-in-process materials operator",
+"Detallia Fitas Têxteis, setembro de 2024 a junho de 2025": "Detallia Fitas Têxteis (textile ribbons), September 2024 to June 2025",
+"Operação e conferência de materiais em processo, com controle de entradas e saídas.": "Handled and checked work-in-process materials, keeping track of what came in and went out.",
+"Produção e logística": "Production and logistics",
+"Indústrias automotiva (peças plásticas) e têxtil": "Automotive (plastic parts) and textile industries",
+"Habilidades": "Skills",
+"Front-end": "Front end",
+"Back-end": "Back end",
+"Node.js (Fastify, Express), Python (FastAPI, Django), APIs REST, Prisma, SQLAlchemy": "Node.js (Fastify, Express), Python (FastAPI, Django), REST APIs, Prisma, SQLAlchemy",
+"Banco de dados": "Databases",
+"Infraestrutura e segurança": "Infrastructure and security",
+"Windows Server, Docker, Git, JWT, Microsoft Entra ID e Graph": "Windows Server, Docker, Git, JWT, Microsoft Entra ID and Graph",
+"IA e dados": "AI and data",
+"Claude Code, Ollama, APIs Claude e Gemini, Power BI, Excel": "Claude Code, Ollama, Claude and Gemini APIs, Power BI, Excel",
+"Idiomas": "Languages",
+"Português nativo, inglês avançado (C1), italiano básico": "Native Portuguese, advanced English (C1), basic Italian",
+"Formação": "Education",
+"Bacharelado em Engenharia de Software": "Bachelor's degree in Software Engineering",
+"Estácio, em andamento, 2025 a 2030": "Estácio, in progress, 2025 to 2030",
+"Curso de Analista de Cibersegurança": "Cybersecurity Analyst course",
+"Cisco Networking Academy, em andamento desde 2026": "Cisco Networking Academy, in progress since 2026",
+"Preparação para AWS Solutions Architect Associate": "Preparing for AWS Solutions Architect Associate",
+"Amazon Web Services, em andamento desde 2026": "Amazon Web Services, in progress since 2026",
+"Técnico em Eletromecânica": "Technical diploma in Electromechanics",
+"Vamos conversar sobre a vaga": "Let's talk about the role",
+"Gabriel Florêncio, Nova Odessa, SP": "Gabriel Florêncio, Nova Odessa, SP, Brazil",
+"Pausar": "Pause",
+"Reproduzir": "Play",
+"Copiar e-mail": "Copy email",
+"E-mail copiado": "Email copied",
+"E-mail selecionado": "Email selected",
+"Desenvolvedor full stack com mais de 10 anos de experiência em fábrica. React, TypeScript, Node.js e Python.": "Full stack developer with over 10 years of factory experience. React, TypeScript, Node.js and Python.",
+"Vídeo sem som: Planejamento da produção": "Silent video: Production planning",
+"Vídeo sem som: Minuta, atas de reunião com IA": "Silent video: Minuta, AI meeting minutes",
+"Vídeo sem som: Controle de ferramentas de usinagem": "Silent video: Machining tool tracking",
+"Vídeo sem som: Help desk multiempresa": "Silent video: Multi-company help desk"
+};
+let en=false;const tr=s=>en?EN[s]||s:s, spots=[];
+{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let x;
+while(x=w.nextNode()){const t=x,s=x.data.trim();if(s&&!x.parentElement.closest('script,#pp,#copiar,#lg'))spots.push([v=>t.data=v,s])}
+document.querySelectorAll('[aria-label]:not(#lg)').forEach(e=>spots.push([v=>e.setAttribute('aria-label',v),e.getAttribute('aria-label')]));
+const m=document.querySelector('meta[name=description]');spots.push([v=>m.content=v,m.content])}
+const setLang=(v,user)=>{en=v;document.documentElement.lang=en?'en':'pt-BR';spots.forEach(([f,s])=>f(tr(s)));
+  const b=$('lg');b.textContent=en?'PT':'EN';b.lang=en?'pt-BR':'en';b.setAttribute('aria-label',en?'Mudar para português':'Switch to English');
+  $('copiar').textContent=tr('Copiar e-mail');$('pp').textContent=tr($('ab').paused?'Reproduzir':'Pausar');
+  if(user){try{localStorage.lang=en?'en':'pt'}catch{}try{const u=new URL(location);u.searchParams.set('lang',en?'en':'pt');history.replaceState(null,'',u)}catch{}}};
+{let s;try{s=localStorage.lang}catch{}const l=new URLSearchParams(location.search).get('lang')||s||navigator.language;setLang(!/^pt/i.test(l||'pt'))}
+$('lg').onclick=()=>setLang(!en,true);
+
+
 /* Videos: tocam quando aparecem, param quando saem, respeitam quem pausou */
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const play=v=>v.play().catch(()=>{});
@@ -220,14 +335,14 @@ document.querySelectorAll('.show').forEach(s=>{
   v.onpause=()=>{if(!auto&&!v.ended)held=true;auto=false};v.onplay=()=>{held=false};v.onended=()=>{held=true};
   new IntersectionObserver(([e])=>{if(e.isIntersecting){if(!held)play(v)}else if(!v.paused){auto=true;v.pause()}},{threshold:.55}).observe(v);
 });
-const ab=$('ab'),pp=$('pp'),lab=()=>pp.textContent=ab.paused?'Reproduzir':'Pausar';
+const ab=$('ab'),pp=$('pp'),lab=()=>pp.textContent=tr(ab.paused?'Reproduzir':'Pausar');
 ab.onplay=ab.onpause=lab;pp.onclick=()=>ab.paused?play(ab):ab.pause();calm?lab():play(ab);lab();
 
 const c=$('copiar');
 c.onclick=async()=>{
-  try{await navigator.clipboard.writeText('florencioga1997@gmail.com');c.textContent='E-mail copiado'}
-  catch{const r=document.createRange();r.selectNodeContents(document.querySelector('.mail'));const x=getSelection();x.removeAllRanges();x.addRange(r);c.textContent='E-mail selecionado'}
-  setTimeout(()=>c.textContent='Copiar e-mail',2500)};
+  try{await navigator.clipboard.writeText('florencioga1997@gmail.com');c.textContent=tr('E-mail copiado')}
+  catch{const r=document.createRange();r.selectNodeContents(document.querySelector('.mail'));const x=getSelection();x.removeAllRanges();x.addRange(r);c.textContent=tr('E-mail selecionado')}
+  setTimeout(()=>c.textContent=tr('Copiar e-mail'),2500)};
 }
 </script>
 </body>
