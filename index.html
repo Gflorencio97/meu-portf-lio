@@ -54,25 +54,18 @@ nav{display:flex;gap:24px}nav a{text-decoration:none;font-size:16px;padding-bloc
 .intro p{font-size:clamp(18px,1.6vw,21px);margin-top:20px;max-width:50ch;color:var(--pale)}
 .hero .b{background:var(--hot);border-color:var(--hot);color:var(--hotink)}
 .hero .b.o{background:none;color:#fff;border-color:#ffffff80}
-.shaft{position:relative;height:clamp(90px,11vw,140px);margin-top:44px}
-.shaft svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.shaft svg *{vector-effect:non-scaling-stroke}
-.chuck{position:absolute;right:100%;top:-8%;bottom:-8%;width:60vw;margin-right:-14px;background:linear-gradient(#5d6878,#c9d1db 22%,#8a95a5 45%,#3a4350 88%,#566070);border-right:6px solid #28303b}
-.knife{position:absolute;left:85%;top:78%;width:clamp(26px,4vw,48px);height:30%;background:linear-gradient(90deg,#39424f,#7b8696 40%,#2c343f);clip-path:polygon(0 0,100% 22%,100% 100%,30% 100%,30% 30%)}
-.years{position:relative;height:24px;margin-top:12px;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
-.years span{position:absolute;transform:translateX(-50%)}
-.leg{display:flex;justify-content:space-between;font-weight:700;margin-top:4px}
-@media(prefers-reduced-motion:no-preference){
-.shaft:not(.go) *{animation-play-state:paused!important}
-.raw{animation:raw 3.2s .5s cubic-bezier(.45,0,.4,1) both}
-.done{animation:done 3.2s .5s cubic-bezier(.45,0,.4,1) both}
-.knife{animation:knife 3.2s .5s cubic-bezier(.45,0,.4,1) both}
-}
-.raw{clip-path:inset(-5% 15% -5% -5%)}
-.done{clip-path:inset(-5% -5% -5% 85%)}
-@keyframes raw{from{clip-path:inset(-5% -1% -5% -5%)}}
-@keyframes done{from{clip-path:inset(-5% -5% -5% 101%)}}
-@keyframes knife{from{left:101%}}
+.time{margin-top:clamp(36px,4vw,56px)}
+.time>li{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);column-gap:clamp(48px,6vw,88px);padding-bottom:clamp(44px,5vw,64px);position:relative}
+.time>li:last-child{padding-bottom:0}
+.time>li::before,.time>li::after{content:"";position:absolute;left:calc(260px + clamp(48px,6vw,88px)/2)}
+.time>li::before{top:12px;bottom:-12px;width:2px;margin-left:-1px;background:var(--line)}
+.time>li:last-child::before{display:none}
+.time>li::after{top:8px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--tint);border:2px solid var(--mute)}
+.time>.now::after{background:var(--acc);border-color:var(--acc)}
+.when{font-size:clamp(22px,2.4vw,30px);line-height:1.15;font-weight:700;font-stretch:112%;letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:var(--mute);text-align:right}
+.now .when{color:var(--acc)}
+.time div p{margin-top:6px}.time div p+p{margin-top:12px}
+.time ul{margin-top:14px;display:grid;gap:10px;padding-left:20px;list-style:disc}.time ul li{max-width:62ch}
 
 /* projetos */
 .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px clamp(32px,4vw,64px);align-items:center}
@@ -95,8 +88,6 @@ video{display:block;width:100%;height:auto;aspect-ratio:16/10;background:#d9dee6
 .pair p{margin:12px 0 8px}
 .pair{margin-top:clamp(64px,8vw,108px);padding-top:40px;border-top:1px solid var(--line)}
 
-.jobs{display:grid;grid-template-columns:3fr 2fr;gap:40px clamp(32px,6vw,80px);margin-top:52px}.job:first-child{grid-row:span 2}
-.job ul{margin-top:14px;display:grid;gap:10px;padding-left:20px;list-style:disc}.job li{max-width:62ch}
 .sk{display:grid;grid-template-columns:repeat(3,1fr);gap:36px clamp(28px,4vw,56px);margin-top:40px}
 dt{font-weight:700;margin-bottom:4px}
 .edu{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(32px,6vw,80px);margin-top:40px}.edu b{display:block}
@@ -105,11 +96,15 @@ dt{font-weight:700;margin-bottom:4px}
 footer{margin-top:72px;font-size:15px;color:var(--pale)}
 .end .b{background:var(--hot);border-color:var(--hot);color:var(--hotink)}.end .b.o{background:none;color:#fff;border-color:#ffffff80}
 
-@media(max-width:960px){.intro,.show,.jobs{grid-template-columns:minmax(0,1fr)}.show{gap:14px}}
+@media(max-width:960px){.intro,.show{grid-template-columns:minmax(0,1fr)}.show{gap:14px}}
 @media(max-width:640px){
 .pair,.edu,.facts{grid-template-columns:minmax(0,1fr)}
 .sk{grid-template-columns:1fr 1fr;gap:28px 20px}
 .years .x{display:none}nav{gap:16px}
+}
+@media(max-width:760px){
+.time>li{grid-template-columns:minmax(0,1fr);padding-left:32px;row-gap:6px}
+.time>li::before,.time>li::after{left:7px}.when{text-align:left}
 }
 @media(max-width:460px){nav a:nth-child(2){display:none}}
 </style>
@@ -166,33 +161,22 @@ footer{margin-top:72px;font-size:15px;color:var(--pale)}
 
 <section id="experiencia" class="alt"><div class="w">
 <h2>Experiência</h2>
-<div class="shaft" role="img" aria-label="Eixo de aço sendo usinado em um torno. O comprimento é uma linha do tempo: o trecho grosso vai de 2012 a 2024, e a ponta laranja, com rosca, é o trabalho com software desde 2025.">
-<div class="chuck"></div>
-<svg class="raw" viewBox="0 0 1000 200" preserveAspectRatio="none"><defs>
-<linearGradient id="st" x2="0" y2="1"><stop stop-color="#75808f"/><stop offset=".2" stop-color="#f4f7fa"/><stop offset=".42" stop-color="#b3bdc9"/><stop offset=".85" stop-color="#4b5563"/><stop offset="1" stop-color="#6d7887"/></linearGradient>
-<linearGradient id="ho" x2="0" y2="1"><stop stop-color="#c8430c"/><stop offset=".22" stop-color="#ffc09c"/><stop offset=".45" stop-color="#ff6b2c"/><stop offset=".88" stop-color="#97300a"/><stop offset="1" stop-color="#bd4510"/></linearGradient></defs>
-<rect width="1000" height="200" fill="url(#st)"/><g class="rings" stroke="#2b3442" stroke-opacity=".55"></g></svg>
-<svg class="done" viewBox="0 0 1000 200" preserveAspectRatio="none">
-<path d="M845 30H894V170H845Z" fill="url(#st)"/><path d="M894 50H986L1000 64V136L986 150H894Z" fill="url(#ho)"/><g class="thread" stroke="#6b2207" stroke-opacity=".7" stroke-width="1.5"></g></svg>
-<div class="knife"></div>
-</div>
-<div class="years" aria-hidden="true"></div>
-<div class="leg" aria-hidden="true"><span>Produção e logística</span><span>Software</span></div>
-<div class="jobs">
-<article class="job"><h3>Assistente de TI, desenvolvimento de sistemas</h3>
+<ol class="time">
+<li class="now"><p class="when">Desde 2025</p><div><h3>Assistente de TI, desenvolvimento de sistemas</h3>
 <p class="mute">Indústria de autopeças, junho de 2025 até hoje</p>
 <ul>
 <li>Desenvolvo e mantenho mais de 10 sistemas internos usados por fábrica, qualidade, engenharia, RH e diretoria.</li>
 <li>Implanto em Windows Server: serviço 24 horas, firewall restrito à rede interna, HTTPS, backup diário e scripts de atualização.</li>
 <li>Integro aplicações ao Microsoft 365 e aplico autenticação JWT, perfis de acesso e trilha de auditoria.</li>
 <li>Dou suporte de TI aos usuários e à infraestrutura da unidade.</li>
-</ul></article>
-<article class="job"><h3>Operador de materiais em processo</h3>
+</ul></div></li>
+<li><p class="when">2024 a 2025</p><div><h3>Operador de materiais em processo</h3>
 <p class="mute">Detallia Fitas Têxteis, setembro de 2024 a junho de 2025</p>
-<p style="margin-top:10px">Operação e conferência de materiais em processo, com controle de entradas e saídas.</p></article>
-<article class="job"><h3>Produção e logística</h3>
-<p class="mute">Indústrias automotiva (peças plásticas) e têxtil, 2012 a 2024</p></article>
-</div></div></section>
+<p>Operação e conferência de materiais em processo, com controle de entradas e saídas.</p></div></li>
+<li><p class="when">2012 a 2024</p><div><h3>Produção e logística</h3>
+<p class="mute">Indústrias automotiva (peças plásticas) e têxtil</p></div></li>
+</ol>
+</div></section>
 
 <section><div class="w">
 <h2>Habilidades</h2>
@@ -225,12 +209,6 @@ footer{margin-top:72px;font-size:15px;color:var(--pale)}
 {
 const $=i=>document.getElementById(i);
 
-/* Eixo: um sulco por ano */
-const u=1000/15, yrs=[...Array(15)].map((_,i)=>i);
-document.querySelector('.rings').innerHTML=yrs.slice(1).map(i=>`<path d="M${i*u} 0V200"/>`).join('');
-document.querySelector('.thread').innerHTML=[...Array(12)].map((_,i)=>`<path d="M${900+i*7} 50 ${904+i*7} 150"/>`).join('');
-document.querySelector('.years').innerHTML=yrs.map(i=>`<span class="${i%4?'x':''}" style="left:${(i+.5)/15*100}%">${2012+i}</span>`).join('');
-
 /* Videos: tocam quando aparecem, param quando saem, respeitam quem pausou */
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const play=v=>v.play().catch(()=>{});
@@ -244,7 +222,6 @@ document.querySelectorAll('.show').forEach(s=>{
 });
 const ab=$('ab'),pp=$('pp'),lab=()=>pp.textContent=ab.paused?'Reproduzir':'Pausar';
 ab.onplay=ab.onpause=lab;pp.onclick=()=>ab.paused?play(ab):ab.pause();calm?lab():play(ab);lab();
-new IntersectionObserver(([e],o)=>{if(e.isIntersecting){e.target.classList.add('go');o.disconnect()}},{threshold:.4}).observe(document.querySelector('.shaft'));
 
 const c=$('copiar');
 c.onclick=async()=>{
